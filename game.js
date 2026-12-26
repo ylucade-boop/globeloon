@@ -124,15 +124,25 @@ function round(){
   say('');$('#answer').value='';$('#b-hint').disabled=!G.hint;$('#b-hint').textContent=G.hint?'Use compass hint':'Compass hint used';
   live=true;$('#ticket').classList.remove('late');$('#answer').focus({preventScroll:true});
   clearInterval(timer);const n=S.secs;$('#t-sec').textContent=n||'';$('#t-bar').style.transform='';lastSec=n;
-  if(n){deadline=Date.now()+n*1000;timer=setInterval(()=>{const left=Math.max(0,(deadline-Date.now())/1000),s=Math.ceil(left);$('#t-bar').style.transform=`scaleX(${left/n})`;if(s!==lastSec){lastSec=s;$('#t-sec').textContent=s;$('#ticket').classList.toggle('late',s<=5);if(s<=5&&s>0)SFX.tick()}if(left<=0)settle(null,'Time ran out')},100)}
+  if(n)startClock(n*1000);
+}
+function startClock(ms){
+  const n=S.secs;clearInterval(timer);deadline=Date.now()+ms;timer=setInterval(()=>{const left=Math.max(0,(deadline-Date.now())/1000),s=Math.ceil(left);$('#t-bar').style.transform=`scaleX(${left/n})`;if(s!==lastSec){lastSec=s;$('#t-sec').textContent=s;$('#ticket').classList.toggle('late',s<=5);if(s<=5&&s>0)SFX.tick()}if(left<=0)settle(null,'Time ran out')},100);
 }
 const stop=()=>{clearInterval(timer);live=false};
 function say(t,hint){const m=$('#msg');m.textContent=t;m.classList.toggle('hint',!!hint)}
 function guess(){
   if(!live)return;const raw=$('#answer').value.trim(),p=P[G.ids[G.res.length]];if(!raw)return;
+  if(norm(raw)==='cade')return egg();
   const r=check(p,raw);if(r.hit)return settle(r.hit);
   SFX.no();buzz(60);const t=$('#ticket');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');
   say(r.other?`${r.other} doesn’t fit this one. Try again.`:r.close?'So close. Check the spelling.':'That isn’t on our list. Try again.');$('#answer').select();
+}
+/* Typing Cade: the clock stops, the balloon turns into a rocket and falls into a black hole (cade.js) */
+function egg(){
+  const left=deadline-Date.now(),still=S.calm||calm.matches;stop();$('#answer').blur();$('#answer').value='';say('');
+  if(S.sound&&!still)[[0,520,.15],[.15,780,.2],[1.1,90,1.3],[1.3,120,1.2],[1.5,170,1.1],[1.8,240,1],[3.3,300,.4],[3.6,220,.4],[3.9,150,.5],[4.3,80,.9],[5.4,392,.28],[5.7,370,.28],[6,349,.28],[6.3,330,.9]].forEach(([t,f,d])=>tone(f,t,d,t>1&&t<3?'sawtooth':'triangle',t>1&&t<3?.05:.13));
+  cadeShow($('#balloon').getBoundingClientRect(),still,()=>{live=true;$('#answer').focus({preventScroll:true});if(S.secs)startClock(Math.max(5000,left))});
 }
 function hint(){
   if(!live||!G.hint)return;G.hint=0;save();const l=bank(P[G.ids[G.res.length]]),top=Math.max(...l.map(x=>x.t)),c=l.filter(x=>x.t===Math.min(4,top)),pool=c.length?c:l.filter(x=>x.t===top),x=pool[Math.random()*pool.length|0];

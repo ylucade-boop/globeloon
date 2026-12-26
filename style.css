@@ -203,3 +203,43 @@ dialog.old{position:fixed;top:0;left:0;right:0;bottom:0;z-index:8;height:100%}
 [data-tier="5"] .tiered .res{background:linear-gradient(100deg,#b5135f,#6a1fb0,#1f4fc4,#b5135f);background-size:300% 100%;animation:slide 7s linear infinite}
 @keyframes slide{to{background-position:-300% 0}}
 .tiers li[data-t]{cursor:pointer}
+
+/* ---------- the Cade surprise (cade.js) ---------- */
+#egg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;overflow:hidden}
+.egging #balloon{visibility:hidden}
+#egg>div{position:absolute}
+#egg .dark,#egg .dots,#egg .streaks,#egg .flash{top:0;right:0;bottom:0;left:0}
+#egg .dark{background:radial-gradient(circle at 50% 34%,#2b1463,#0a0a2a 55%,#03040f);animation:e-in 1.6s .9s backwards}
+#egg .dots{animation:e-in 1s 1.7s backwards}
+#egg .dots b{position:absolute;width:var(--z);height:var(--z);border-radius:50%;background:#fff;animation:tw 2.4s var(--w) infinite alternate}
+#egg .streaks b{position:absolute;top:-30vh;width:3px;height:24vh;border-radius:3px;background:linear-gradient(transparent,#fff);opacity:0;animation:e-fall .5s var(--w) linear}
+@keyframes e-in{from{opacity:0}}
+@keyframes e-fall{from{opacity:.8}to{opacity:.8;transform:translateY(150vh)}}
+#egg .hole{left:50%;top:30%;width:min(96vw,60vh);height:min(96vw,60vh);margin:calc(min(96vw,60vh)*-.5) 0 0 calc(min(96vw,60vh)*-.5);opacity:0;animation:e-hole 3s 2.5s}
+@keyframes e-hole{0%{opacity:0;transform:scale(.02)}35%,76%{opacity:1;transform:scale(1)}90%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(0)}}
+#egg .hole svg{width:100%;height:100%}
+.swirl{transform-origin:200px 200px;animation:spin 1.8s linear infinite}
+#egg .morph{opacity:0;animation:e-fly 5s linear}
+@keyframes e-fly{0%{opacity:1;transform:none}20%{transform:translateY(0);animation-timing-function:ease-in}26%{transform:translateY(26px);animation-timing-function:cubic-bezier(.5,0,.3,1)}56%{transform:translateY(calc(var(--dy)*.35)) scale(.85)}66%{transform:translate(80px,calc(var(--dy)*.75)) scale(.62) rotate(50deg)}76%{transform:translate(40px,calc(var(--dy)*1.3)) scale(.42) rotate(-60deg)}85%{transform:translate(-50px,calc(var(--dy)*1.05)) scale(.24) rotate(-220deg)}94%{opacity:1;transform:translate(0,var(--dy)) scale(.02) rotate(-560deg)}100%{opacity:0;transform:translate(0,var(--dy)) scale(0) rotate(-620deg)}}
+#egg .morph>div{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center}
+#egg .morph svg{height:100%;overflow:visible}
+#egg .was{opacity:0;animation:e-was .95s}
+@keyframes e-was{0%{opacity:1;transform:none}15%,45%,75%{transform:rotate(-7deg) scale(1.03)}30%,60%{transform:rotate(7deg) scale(1.06)}90%{opacity:1;transform:scale(.55) rotate(180deg)}100%{opacity:0;transform:scale(.3) rotate(300deg)}}
+#egg .puff{border-radius:50%;background:radial-gradient(circle,#fff 30%,#ffe58a 55%,rgba(255,201,60,0) 70%);opacity:0;animation:e-puff .7s .7s}
+@keyframes e-puff{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.9)}}
+#egg .ship{animation:e-ship .5s .85s cubic-bezier(.2,1.8,.4,1) backwards}
+@keyframes e-ship{from{opacity:0;transform:scale(.1) rotate(-200deg)}}
+.jet{transform-box:fill-box;transform-origin:50% 0;animation:e-jet .12s infinite alternate}
+@keyframes e-jet{to{transform:scale(.8,.7)}}
+#egg .flash{background:#fff;opacity:0;animation:e-flash 1s 5.2s}
+@keyframes e-flash{25%{opacity:1}}
+#egg .finale{top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(9vh,76px);padding:calc(var(--st) + 14px) 16px calc(var(--sb) + 16px);animation:e-in .8s 5.45s backwards}
+#egg .sign{background:#c98a45;border:5px solid #7a4a24;border-radius:14px;padding:12px 20px 14px;color:#fffdf6;font:400 clamp(25px,7.6vw,40px)/1.1 var(--head);text-align:center;text-shadow:0 3px 0 #7a4a24;box-shadow:inset 0 4px 0 rgba(255,255,255,.25),0 10px 0 rgba(0,0,0,.25);animation:e-sign 3s ease-in-out infinite alternate}
+@keyframes e-sign{from{transform:translateY(-7px) rotate(-3deg)}to{transform:translateY(8px) rotate(2.500deg)}}
+#egg .port{position:relative;width:min(60vw,38vh,320px);height:min(60vw,38vh,320px);animation:e-bob 5s ease-in-out infinite alternate}
+@keyframes e-bob{from{transform:translateY(8px) rotate(-4deg)}to{transform:translateY(-10px) rotate(4deg)}}
+#egg img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:9px solid #cfd8e6;box-shadow:0 0 0 5px #5d6b80,0 0 60px 12px rgba(255,201,60,.45);display:block}
+#egg .orbit{position:absolute;top:0;right:0;bottom:0;left:0;animation:spin 24s linear infinite}
+#egg .orbit i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)*-.5) 0 0 calc(var(--s)*-.5);animation:e-star 1.2s var(--w) infinite alternate}
+@keyframes e-star{to{transform:scale(.6) rotate(40deg)}}
+#egg-back{min-height:54px;padding:0 30px;font-size:18px}
