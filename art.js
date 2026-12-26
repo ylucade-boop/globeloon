@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s);
 let seed=7;const R=(a=1,b=0)=>{seed=(seed*16807)%2147483647;return b+(a-b)*(seed/2147483647)};
 
 window.balloonArt=(id='b')=>`<svg viewBox="0 0 240 330">
-<defs><radialGradient id="${id}o" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#6fd0f2"/><stop offset=".55" stop-color="#2694da"/><stop offset="1" stop-color="#125a9f"/></radialGradient><clipPath id="${id}c"><circle cx="120" cy="108" r="100"/></clipPath></defs>
+<defs><radialGradient id="${id}o" cx=".34" cy=".28" r=".85"><stop class="o1" offset="0" stop-color="#6fd0f2"/><stop class="o2" offset=".55" stop-color="#2694da"/><stop class="o3" offset="1" stop-color="#125a9f"/></radialGradient><clipPath id="${id}c"><circle cx="120" cy="108" r="100"/></clipPath></defs>
 <g stroke="#6b4423" stroke-width="2.500"><path d="M76 197L96 262M164 197L144 262M104 210l4 52M136 210l-4 52"/></g>
 <path class="flame" d="M120 214c11 13 9 25 0 29-9-4-11-16 0-29z" fill="#ffc93c"/><path class="flame" d="M120 226c5 7 4 13 0 16-4-3-5-9 0-16z" fill="#fff6cf"/>
 <rect x="111" y="242" width="18" height="6" rx="2" fill="#4a5568"/>
