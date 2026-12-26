@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Globeloon</title>
+<meta name="claude:search" content="Globeloon is a geography trivia game about rare answers, in the style of Krillion. Players get seven prompts such as name a river or a country in Africa, type one answer each against a timer, and rarer answers lift a globe-shaped hot air balloon from a landmark-filled landscape up to space. It has a daily flight, free play by topic, a passport with a world map, stamps and a streak. Bright illustrated travel-poster look.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f9bdc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Globeloon">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Paytone+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="menu">
+<div id="scene" aria-hidden="true">
+  <div class="layer" id="sky"></div>
+  <div class="layer" id="stars"></div>
+  <div class="layer far" id="space"></div>
+  <div class="layer earth" id="earth"></div>
+  <div class="layer mid" id="peaks"></div>
+  <div class="layer" id="air"></div>
+  <div class="layer" id="ground"></div>
+</div>
+<button id="balloon" aria-label="Your balloon"></button>
+
+<main id="menu" class="screen">
+  <header>
+    <h1>Globeloon</h1>
+    <p>Name a place. The rarer it is, the higher you fly.</p>
+  </header>
+  <nav>
+    <button class="go big" id="b-daily"></button>
+    <button class="alt big" id="b-free"><b>Free flight</b><span>Any topic, as often as you like</span></button>
+    <div class="row">
+      <button class="mini" data-open="passport"><svg viewBox="0 0 24 24"><rect x="4" y="2.500" width="16" height="19" rx="2.500"/><circle cx="12" cy="10" r="4"/><path d="M8 10h8M12 6c-2 2.500-2 5.500 0 8M12 6c2 2.500 2 5.500 0 8M9 18h6"/></svg>Passport</button>
+      <button class="mini" data-open="how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>How to play</button>
+      <button class="mini" data-open="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button>
+    </div>
+  </nav>
+</main>
+
+<main id="play" class="screen" hidden>
+  <div class="hud">
+    <button class="round" id="b-quit" aria-label="Back to menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <ol id="dots" aria-label="Rounds"></ol>
+    <div id="alt" class="chip">0 km</div>
+  </div>
+  <form id="ticket" autocomplete="off">
+    <div class="stub"><span id="t-cat"></span><span id="t-num"></span><strong id="t-sec"></strong></div>
+    <div class="time"><i id="t-bar"></i></div>
+    <div class="body">
+      <h2><small>Name</small> <span id="t-q"></span></h2>
+      <p id="t-note"></p>
+      <div class="field"><input id="answer" type="text" aria-label="Your answer" placeholder="Type a place" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="60"><button class="go" id="b-send">Fly</button></div>
+      <p id="msg" role="status"></p>
+      <div class="under"><button type="button" class="link" id="b-hint">Use compass hint</button><button type="button" class="link" id="b-skip">Skip</button></div>
+    </div>
+  </form>
+  <section id="card" class="sheet-card" hidden aria-live="polite"></section>
+</main>
+
+<main id="end" class="screen" hidden><section class="sheet-card" id="end-card"></section></main>
+
+<dialog id="sheet"><div class="top"><h2 id="s-title"></h2><button class="round" id="b-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="s-body"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="world.js"></script>
+<script src="prompts.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
